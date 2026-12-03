@@ -2,58 +2,15 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Состав команд" Width="1000" Height="640" MinWidth="820" MinHeight="480"
-        WindowStartupLocation="CenterScreen" Background="#FFF9F1" Foreground="#332419">
+        WindowStartupLocation="CenterScreen" Background="White">
     <DockPanel>
-        <Border DockPanel.Dock="Top" Background="#583522" Padding="24,16">
-            <TextBlock Text="Состав команд" Foreground="White" FontSize="26" FontWeight="SemiBold"/>
-        </Border>
-        <Grid Margin="24">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="244"/>
-            </Grid.ColumnDefinitions>
-            <DockPanel Margin="0,0,20,0">
-                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
-                    <TextBlock Text="Поиск" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                    <TextBox x:Name="SearchBox" Width="175" Margin="0,0,12,0" TextChanged="FiltersChanged"/>
-                    <ComboBox x:Name="TeamFilter" Width="165" DisplayMemberPath="Name" SelectionChanged="FiltersChanged"/>
-                </StackPanel>
-                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,10,0,0">
-                    <Button Content="Сводка по позициям" Click="ShowSummary"/>
-                    <TextBlock x:Name="StatusText" VerticalAlignment="Center"/>
-                </StackPanel>
-                <DataGrid x:Name="PlayersGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
-                          Background="White" AlternatingRowBackground="#FFF0DF" AlternationCount="2"
-                          SelectionMode="Single" SelectionChanged="PlayerSelected">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Игрок" Binding="{Binding Name}" Width="2*"/>
-                        <DataGridTextColumn Header="Возраст" Binding="{Binding Age}" Width="65"/>
-                        <DataGridTextColumn Header="Позиция" Binding="{Binding Position}" Width="*"/>
-                        <DataGridTextColumn Header="Команда" Binding="{Binding Team.Name}" Width="*"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+        <Border DockPanel.Dock="Top" Background="#BC655D" Padding="24,10">
+            <DockPanel>
+                <Button x:Name="BackButton" DockPanel.Dock="Right" Content="Назад" MinWidth="90" Click="GoBack"/>
+                <TextBlock x:Name="PageTitle" Foreground="White" FontSize="22" FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
             </DockPanel>
-            <Border Grid.Column="1" Background="#F4E2D0" CornerRadius="8" Padding="15">
-                <StackPanel>
-                    <TextBlock Text="Карточка игрока" FontWeight="SemiBold" FontSize="17" Margin="0,0,0,12"/>
-                    <TextBlock Text="ФИО"/>
-                    <TextBox x:Name="NameBox" MaxLength="50" Margin="0,3,0,9"/>
-                    <TextBlock Text="Возраст"/>
-                    <TextBox x:Name="AgeBox" MaxLength="3" Margin="0,3,0,9"/>
-                    <TextBlock Text="Позиция"/>
-                    <ComboBox x:Name="PositionBox" Margin="0,3,0,9">
-                        <ComboBoxItem Content="Вратарь"/><ComboBoxItem Content="Защитник"/>
-                        <ComboBoxItem Content="Полузащитник"/><ComboBoxItem Content="Нападающий"/>
-                    </ComboBox>
-                    <TextBlock Text="Команда"/>
-                    <ComboBox x:Name="TeamBox" DisplayMemberPath="Name" Margin="0,3,0,13"/>
-                    <WrapPanel>
-                        <Button Content="Новый" Click="NewPlayer"/>
-                        <Button Content="Сохранить" Click="SavePlayer"/>
-                    </WrapPanel>
-                    <Button Content="Удалить выбранного" HorizontalAlignment="Left" Margin="0,9,0,0" Click="DeletePlayer"/>
-                </StackPanel>
-            </Border>
-        </Grid>
+        </Border>
+        <Frame x:Name="ContentFrame" NavigationUIVisibility="Hidden" Navigated="PageChanged"/>
     </DockPanel>
 </Window>

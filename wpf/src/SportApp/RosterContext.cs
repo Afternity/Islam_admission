@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Windows.Media;
 using ExamInfrastructure;
 using Microsoft.EntityFrameworkCore;
 
@@ -18,12 +20,35 @@ internal sealed class Player
     public string Position { get; set; } = "";
     public int TeamId { get; set; }
     public Team Team { get; set; } = null!;
+    public byte[]? Photo { get; set; }
+
+    [NotMapped]
+    public ImageSource? PhotoPreview => PlayerPhoto.Decode(Photo);
 }
 
 internal sealed class RosterContext : DbContext
 {
     public DbSet<Team> Teams => Set<Team>();
     public DbSet<Player> Players => Set<Player>();
+
+    public void Initialize()
+    {
+        Database.EnsureCreated();
+        Database.ExecuteSqlRaw("""
+            BEGIN TRANSACTION;
+            DECLARE @lockResult int;
+            EXEC @lockResult = sys.sp_getapplock @Resource = N'Roster.PhotoSchema', @LockMode = N'Exclusive',
+                @LockOwner = N'Transaction', @LockTimeout = 5000;
+            IF @lockResult < 0
+            BEGIN
+                ROLLBACK TRANSACTION;
+                THROW 51000, 'Roster schema is locked.', 1;
+            END;
+            IF COL_LENGTH('dbo.Players', 'Photo') IS NULL
+                ALTER TABLE dbo.Players ADD Photo varbinary(max) NULL;
+            COMMIT TRANSACTION;
+            """);
+    }
 
     protected override void OnConfiguring(DbContextOptionsBuilder options)
     {
